@@ -7,7 +7,6 @@ import json
 import sys
 from pathlib import Path
 from typing import Any
-from uuid import uuid4
 
 from langgraph.types import Command
 
@@ -67,10 +66,7 @@ def _json_safe(value: Any) -> Any:
 def _print_result(result: dict[str, Any], thread_id: str) -> None:
     interrupts = result.get("__interrupt__", [])
     if interrupts:
-        pending = [
-            getattr(item, "value", item)
-            for item in interrupts
-        ]
+        pending = [getattr(item, "value", item) for item in interrupts]
         payload = {
             "thread_id": thread_id,
             "status": result.get("status"),
@@ -134,7 +130,10 @@ def main() -> None:
 
             snapshot = graph.get_state(config)
             if not snapshot.values:
-                print(f"No checkpointed run found for thread {args.thread_id}.", file=sys.stderr)
+                print(
+                    f"No checkpointed run found for thread {args.thread_id}.",
+                    file=sys.stderr,
+                )
                 raise SystemExit(2)
             print(
                 json.dumps(
@@ -153,7 +152,10 @@ def main() -> None:
         print(f"Orchestrator error: {exc}", file=sys.stderr)
         raise SystemExit(1) from exc
     except KeyboardInterrupt:
-        print("Interrupted. Any completed checkpoint can be resumed with its thread ID.", file=sys.stderr)
+        print(
+            "Interrupted. Any completed checkpoint can be resumed with its thread ID.",
+            file=sys.stderr,
+        )
         raise SystemExit(130) from None
 
 

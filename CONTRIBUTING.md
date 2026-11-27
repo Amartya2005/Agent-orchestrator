@@ -7,7 +7,7 @@ Use Python 3.11 or newer.
 1. Create and activate a virtual environment.
 2. Install the project with development dependencies: python -m pip install -e ".[dev]".
 3. Run the test suite with: python -m pytest.
-4. Run Ruff with: python -m ruff check ..
+4. Run Ruff with: python -m ruff check .
 
 ## Engineering rules
 
